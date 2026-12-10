@@ -1,0 +1,25 @@
+name: False alarm
+description: launchsafe flagged something that is safe
+labels: [false alarm]
+body:
+  - type: markdown
+    attributes:
+      value: Never paste a real key. Replace every key with xxxxxxxx before you submit.
+  - type: input
+    id: finding
+    attributes:
+      label: The finding's title
+      placeholder: Your OpenAI API key is in code that runs in the visitor's browser
+    validations:
+      required: true
+  - type: textarea
+    id: line
+    attributes:
+      label: The line it flagged, with the key replaced by xxxxxxxx
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is safe

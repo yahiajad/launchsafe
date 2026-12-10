@@ -1,12 +1,48 @@
 {
   "name": "launchsafe",
   "version": "0.1.0",
-  "description": "Is the app your AI built safe to put online? One command finds leaked keys, open databases and missing backups, explains them in plain English, and gives you the fix to paste back to your AI.",
+  "description": "Built an app with AI? One command checks if a stranger can rob you: leaked API keys, open Supabase and Firebase databases, committed .env files. Plain English, copy-paste fixes for your AI.",
+  "keywords": [
+    "api-key",
+    "beginner",
+    "bolt",
+    "claude-code",
+    "cli",
+    "cursor",
+    "firebase",
+    "lovable",
+    "nextjs",
+    "openai",
+    "secrets",
+    "secrets-detection",
+    "security",
+    "security-scanner",
+    "supabase",
+    "vibe-coding",
+    "vite"
+  ],
+  "homepage": "https://github.com/yahiajad/launchsafe#readme",
+  "bugs": {
+    "url": "https://github.com/yahiajad/launchsafe/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yahiajad/launchsafe.git"
+  },
+  "license": "MIT",
+  "author": "Yahia Jadallah",
   "type": "module",
-  "bin": { "launchsafe": "bin/launchsafe.mjs" },
-  "files": ["bin", "skill"],
-  "scripts": { "test": "node test/run.mjs" },
-  "engines": { "node": ">=18" },
-  "keywords": ["vibe-coding", "security", "api-key", "secrets", "supabase", "firebase", "beginner", "claude-code", "cursor", "lovable", "bolt"],
-  "license": "MIT"
+  "bin": {
+    "launchsafe": "bin/launchsafe.mjs"
+  },
+  "files": [
+    "bin",
+    "skill"
+  ],
+  "scripts": {
+    "test": "node test/run.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }

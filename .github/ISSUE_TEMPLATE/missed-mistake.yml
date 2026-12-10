@@ -1,0 +1,22 @@
+name: Missed mistake
+description: launchsafe said nothing about something that could get an app robbed
+labels: [new check]
+body:
+  - type: markdown
+    attributes:
+      value: Never paste a real key. Replace every key with xxxxxxxx before you submit.
+  - type: textarea
+    id: what
+    attributes:
+      label: What the mistake is and what a stranger could do with it
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: A small example of the code or config, with keys replaced by xxxxxxxx
+      render: text
+  - type: input
+    id: tool
+    attributes:
+      label: Which AI tool or stack produced it (Lovable, Bolt, Cursor, Next.js, Supabase and so on)

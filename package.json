@@ -1,0 +1,12 @@
+{
+  "name": "launchsafe",
+  "version": "0.1.0",
+  "description": "Is the app your AI built safe to put online? One command finds leaked keys, open databases and missing backups, explains them in plain English, and gives you the fix to paste back to your AI.",
+  "type": "module",
+  "bin": { "launchsafe": "bin/launchsafe.mjs" },
+  "files": ["bin", "skill"],
+  "scripts": { "test": "node test/run.mjs" },
+  "engines": { "node": ">=18" },
+  "keywords": ["vibe-coding", "security", "api-key", "secrets", "supabase", "firebase", "beginner", "claude-code", "cursor", "lovable", "bolt"],
+  "license": "MIT"
+}

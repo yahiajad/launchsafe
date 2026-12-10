@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const fps = Number(process.argv[2] || 30), from = Number(process.argv[3] || 0);
-const out = process.argv[5] || join(HERE, 'launch.mp4');
+const out = process.argv[5] || join(HERE, '..', 'docs', 'launch.mp4');
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome' });
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
 await page.goto(pathToFileURL(join(HERE, 'video.html')).href);

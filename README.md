@@ -1,14 +1,29 @@
-# launchsafe
+<p align="center"><img src="docs/hero.png" alt="launchsafe: you built an app with AI, find out if a stranger can rob you before you put it online" width="100%"></p>
 
-**You built an app with AI. Before you put it online, find out if a stranger can rob you.**
+<p align="center">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2b1a10"></a>
+  <img alt="Node 18 or newer" src="https://img.shields.io/badge/node-%E2%89%A518-2b1a10">
+  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-17804a">
+  <img alt="Runs offline" src="https://img.shields.io/badge/uploads-none-17804a">
+</p>
+
+<p align="center"><b>You built an app with AI. Before you put it online, find out if a stranger can rob you.</b></p>
 
 ```
 npx launchsafe
 ```
 
+<p align="center"><a href="docs/launch.mp4"><b>▶ Watch the 30-second video</b></a></p>
+
 ![launchsafe finding a leaked OpenAI key, a committed .env and an open Supabase table](docs/demo.gif)
 
 One command, run in your project folder. It finds the mistakes that get beginners' apps drained, explains each one in plain English, and gives you a sentence to paste back into Claude, Cursor, Lovable, Bolt or ChatGPT so the AI fixes it for you. No account, no upload, no install, nothing leaves your computer.
+
+## How to use it
+
+1. Open a terminal in your project folder (in Cursor or VS Code: Terminal, then New Terminal).
+2. Run `npx launchsafe`. It needs Node 18 or newer, which you already have if `npm run dev` works.
+3. For each red line, copy the "Paste this to your AI" sentence into Claude, Cursor, Lovable, Bolt or ChatGPT, then run launchsafe again until it says "Nothing that gets you robbed."
 
 ## What it catches
 

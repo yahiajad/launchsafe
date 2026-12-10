@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700;800&family=DM+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1280px;height:640px;overflow:hidden;background:#fff;font-family:Saira;color:#2b1a10}
+#grid{position:absolute;inset:0;background-image:radial-gradient(#e9dfd8 1.6px,transparent 2px);background-size:32px 32px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 40%,transparent 75%)}
+.l{position:absolute;left:80px;top:0;bottom:0;width:600px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.lock{display:flex;align-items:center;gap:20px}.w{font-weight:800;font-size:84px;letter-spacing:-3px;line-height:1}
+.tag{font-weight:600;font-size:34px;line-height:1.2;letter-spacing:-.5px}.tag b{color:#d92d20}
+.cmd{align-self:flex-start;font:500 28px 'DM Mono';background:#1b1411;color:#fff;border-radius:14px;padding:12px 26px}.cmd span{color:#9fd8b5}
+.sub{font-weight:500;font-size:22px;color:#8a6a58}
+.t{position:absolute;left:720px;top:84px;width:500px;height:472px;border-radius:20px;background:#1b1411;box-shadow:0 30px 80px rgba(43,26,16,.25);overflow:hidden;color:#efe7e1;font:400 17px/1.5 'DM Mono'}
+.bar{height:40px;background:#261c17;display:flex;gap:9px;align-items:center;padding:0 18px}.bar i{width:11px;height:11px;border-radius:50%;background:#4a3a31}
+.b{padding:20px 26px}.p{color:#9fd8b5}.d{color:#8f7f75}
+.f{position:relative;padding:11px 0 11px 34px;border-bottom:1px solid #2e231d}.f .x{position:absolute;left:0;top:9px;color:#ff6b5e;font-weight:700;font-size:22px}
+.f .h{font:600 21px Saira;color:#fff;line-height:1.25}.f .wh{color:#a8968a;font-size:14px}
+.s{margin-top:16px;font:700 23px Saira;color:#ff6b5e}
+</style>
+<div id="grid"></div>
+<div class="l">
+ <div class="lock"><svg width="70" height="80" viewBox="0 0 150 170"><path d="M75 6 L140 30 V80 C140 124 112 152 75 164 C38 152 10 124 10 80 V30 Z" fill="none" stroke="#2b1a10" stroke-width="13" stroke-linejoin="round"/><path d="M44 86 L66 108 L108 62" fill="none" stroke="#17804a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="w">launchsafe</div></div>
+ <div class="tag">You built an app with AI.<br>Find out if a stranger can <b>rob you</b><br>before you put it online.</div>
+ <div class="cmd"><span>$</span> npx launchsafe</div>
+ <div class="sub">Free, open source, nothing leaves your computer.</div>
+</div>
+<div class="t"><div class="bar"><i></i><i></i><i></i></div><div class="b">
+ <div><span class="p">~/my-ai-app $</span> npx launchsafe</div>
+ <div class="d" style="margin:6px 0 4px">checked 41 files</div>
+ <div class="f"><span class="x">✗</span><div class="h">OpenAI key sent to every browser</div><div class="wh">anyone can press F12 and spend your money</div></div>
+ <div class="f"><span class="x">✗</span><div class="h">"profiles" table has no Row Level Security</div><div class="wh">anyone can read or wipe it</div></div>
+ <div class="f"><span class="x">✗</span><div class="h">.env file is saved in git</div><div class="wh">every key inside is public on GitHub</div></div>
+ <div class="s">3 things could get you robbed.</div>
+</div></div>

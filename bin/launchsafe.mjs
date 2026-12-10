@@ -5,6 +5,7 @@ import { join, relative, extname, basename, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const args = process.argv.slice(2);
+if (args.includes('-v') || args.includes('--version')) { console.log(JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version); process.exit(0); }
 if (args.includes('-h') || args.includes('--help')) {
   console.log(`launchsafe: checks the app your AI built for the mistakes that get beginners robbed.
 
@@ -49,7 +50,7 @@ const inGit = git('rev-parse', '--is-inside-work-tree')?.trim() === 'true';
 const TOP = inGit ? git('rev-parse', '--show-toplevel').trim() : '';
 const tracked = new Set(inGit ? (git('ls-files', '-z', '--full-name') || '').split('\0').filter(Boolean).map(f => resolve(TOP, f)) : []);
 const isTracked = p => { try { return tracked.has(realpathSync(p)); } catch { return false; } };
-const isIgnored = p => inGit && git('check-ignore', '-q', p) !== null;
+const isIgnored = p => inGit && git('check-ignore', '-q', resolve(p)) !== null; // git -C ROOT would misread a path relative to the shell
 
 // ---------- what runs in the browser ----------
 const pkg = (() => { try { return JSON.parse(read(join(ROOT, 'package.json'))); } catch { return {}; } })();
@@ -87,6 +88,7 @@ const SECRETS = [
   ['Hugging Face token', /\bhf_[A-Za-z0-9]{30,}\b/g, 'it can use your Hugging Face account'],
   ['SendGrid API key', /\bSG\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\b/g, 'it can send email as you (spammers love these)'],
   ['Resend API key', /\bre_[A-Za-z0-9]{8,}_[A-Za-z0-9]{16,}\b/g, 'it can send email as you (spammers love these)'],
+  ['Supabase secret key', /\bsb_secret_[A-Za-z0-9_-]{20,}\b/g, 'it skips every database rule and can read, change or delete all of your users\' data'],
   ['Private key', /-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/g, 'it unlocks whatever server or account it belongs to'],
   ['Database password in a connection link', /\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis):\/\/[^\s:'"`/@]+:[^\s'"`@]{3,}@(?!localhost|127\.0\.0\.1|0\.0\.0\.0|db:|postgres:|mysql:|mongo:|redis:)[^\s'"`]+/g, 'anyone with it can read, change or delete your whole database'],
 ];
@@ -195,6 +197,15 @@ for (const p of envs) {
   else if (inGit && !isIgnored(p)) add('red', `Your ${basename(p)} file is about to be uploaded`, rel(p),
     'It is not in .gitignore, so the next "git add ." puts your keys on GitHub.',
     'Add .env* (but not .env.example) to my .gitignore and confirm git no longer lists the .env file.');
+}
+// a .env committed once and removed later still sits in old commits
+if (inGit) {
+  const now = new Set(envs.map(p => resolve(p)));
+  const past = new Set((git('log', '--all', '--diff-filter=A', '--pretty=format:', '--name-only', '--', '*.env*') || '').split('\n')
+    .filter(f => basename(f).startsWith('.env') && !/\.(example|sample|template)$/.test(f) && !(now.has(resolve(TOP, f)) && isTracked(resolve(TOP, f)))));
+  for (const f of past) add('red', `Your ${basename(f)} file is still in your git history`, `${f}  (in an old commit)`,
+    'It was saved in git once. Removing it later does not delete the old commit, so anyone who can see this repo can still read the keys that were in it.',
+    `An old commit in my git history contains ${f}. Tell me how to make a new copy of every key that was in that file and delete the old ones, then check .env* (but not .env.example) is in my .gitignore.`);
 }
 if (!inGit) add('yellow', 'Your project has no backup or undo', ROOT,
   'There is no git here. One bad AI edit or a dead laptop and the whole app is gone, with no way back to the version that worked.',

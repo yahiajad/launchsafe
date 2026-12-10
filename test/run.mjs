@@ -82,5 +82,25 @@ test('placeholders are not flagged', () => {
   hasnt(r, 'OpenAI');
 });
 
+test('a relative folder path reads .gitignore correctly', () => {
+  const dir = app({ '.gitignore': '/.env\n', '.env': `OPENAI_API_KEY=${openai}\n` });
+  const r = spawnSync('node', [CLI, '.' + '/' + dir.split('/').pop(), '--json'], { encoding: 'utf8', cwd: dirname(dir) });
+  hasnt({ findings: JSON.parse(r.stdout).findings }, 'about to be uploaded');
+});
+
+test('a .env removed from git is still caught in the history', () => {
+  const dir = app({ '.env': `OPENAI_API_KEY=${openai}\n` }, { commit: ['.env'] });
+  const g = (...a) => execFileSync('git', ['-C', dir, ...a], { stdio: 'ignore' });
+  g('rm', '-q', '--cached', '.env'); writeFileSync(join(dir, '.gitignore'), '.env\n'); g('add', '.gitignore'); g('commit', '-qm', 'remove');
+  const r = run(dir);
+  has(r, 'red', '.env file is still in your git history');
+  hasnt(r, 'is saved in git');
+});
+
+test('a Supabase secret key in the browser is caught', () => {
+  const r = run(app({ 'package.json': JSON.stringify({ dependencies: { vite: '5' } }), 'src/db.js': `const k = "${fake('sb_secret_', 32)}"` }));
+  has(r, 'red', 'Supabase secret key is in code that runs in the visitor');
+});
+
 console.log(failed ? `\n${failed} failed` : '\nall passed');
 process.exit(failed ? 1 : 0);

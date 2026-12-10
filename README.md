@@ -65,10 +65,11 @@ Keys are printed redacted, so the output is safe to screenshot.
 | A secret key in code that runs in the browser (OpenAI, Claude, OpenRouter, Groq, xAI, Replicate, Hugging Face, Stripe, AWS, GitHub, Slack, SendGrid, Resend, private keys, database passwords) | Press F12, copy it and spend your money or open your accounts |
 | Your app calling OpenAI, Claude, Gemini, Groq or OpenRouter straight from the browser | The same, because the browser has to hold the key |
 | A secret in a `NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_`, `REACT_APP_`, `PUBLIC_` or `NUXT_PUBLIC_` variable | Read it, because those prefixes copy the value into your website |
-| A Supabase `service_role` key written in your code | Read, change or delete every user's data |
+| A Supabase `service_role` or `sb_secret_` key written in your code | Read, change or delete every user's data |
 | A Supabase table created without Row Level Security | Read or wipe that table with the public key your site already gives out |
 | Firebase rules left open (`if true` or test mode) | Read or overwrite your whole database with no login |
 | A key committed to git, or a `.env` file with keys that is committed or that `git add .` is about to upload | Take it from your GitHub repo, even after you delete the line |
+| A `.env` file that was committed once and removed later | Read the keys from the old commit, which is still in your history |
 
 **Yellow** is worth fixing before you grow.
 
@@ -115,6 +116,7 @@ jobs:
 | `npx launchsafe ./my-app` | Checks another folder |
 | `npx launchsafe --json` | Prints the results as JSON for scripts |
 | `npx launchsafe --help` | Shows the options |
+| `npx launchsafe --version` | Prints the version |
 
 ## Let your AI run it
 

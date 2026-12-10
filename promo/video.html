@@ -1,210 +1,380 @@
 <!doctype html>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Fragment+Mono&display=block" rel="stylesheet">
+<script src="icons.js"></script>
 <style>
-:root{--ink:#2b1a10;--soft:#8a6a58;--line:#eadfd8;--red:#d92d20;--green:#17804a;--term:#1b1411}
-*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#fff;font-family:Saira,sans-serif;color:var(--ink)}
-#stage{position:absolute;inset:0;transform-origin:50% 50%}
-#grid{position:absolute;inset:-200px;background-image:radial-gradient(#e6dad2 2px,transparent 2.5px);background-size:44px 44px}
-#flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(217,45,32,0) 40%,rgba(217,45,32,.35) 100%)}
-.toast{position:absolute;left:1400px;width:470px;border-radius:18px;background:#fff;box-shadow:0 24px 70px rgba(43,26,16,.18),0 0 0 1px var(--line);padding:20px 24px;font-size:24px;line-height:1.3}
-.toast b{display:block;font-size:19px;color:var(--red);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
-.abs{position:absolute}.c{left:50%;top:50%}
-.h1{font-weight:700;font-size:112px;letter-spacing:-3px;line-height:1;white-space:nowrap}
-.h2{font-weight:500;font-size:44px;color:var(--soft);white-space:nowrap}
-.word{display:inline-block;margin-right:26px}
-.cap{left:0;right:0;bottom:70px;text-align:center;font-weight:600;font-size:50px;letter-spacing:-.5px}
-.cap b{color:var(--red);font-weight:700}
+:root{--ink:#2b1a10;--soft:#8a6a58;--line:#ece3dd;--red:#e5342a;--green:#1f9d55;--term:#17110e}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#fff;font-family:'Instrument Sans',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#view{position:absolute;inset:0;overflow:hidden}
+#bg{position:absolute;left:-3000px;top:-3000px;width:12000px;height:9000px;background-image:radial-gradient(#e8ded7 1.6px,transparent 2.1px);background-size:40px 40px}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+.abs{position:absolute}
+.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-1px}
+.mono{font-family:'Fragment Mono',monospace}
+.ico{display:inline-flex}.ico svg{width:100%;height:100%}
+.tile{display:flex;align-items:center;justify-content:center;border-radius:22%;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 16px rgba(43,26,16,.18)}
+.tile .ico{width:58%;height:58%}
+.w{display:inline-block;will-change:transform,filter}
+/* title */
+.title{font-weight:700;font-size:132px;letter-spacing:-4.5px;line-height:1;white-space:nowrap}
+.kicker{font-weight:500;font-size:40px;color:var(--soft);white-space:nowrap}
+.head{font-weight:700;font-size:76px;letter-spacing:-2.5px;line-height:1.02;white-space:nowrap}
+.head .r{color:var(--red)}
 /* browser */
-#browser{left:260px;top:150px;width:1400px;height:780px;border-radius:22px;background:#fff;box-shadow:0 40px 120px rgba(43,26,16,.18),0 0 0 1px var(--line);overflow:hidden}
-.bar{height:62px;background:#f6f2ef;display:flex;align-items:center;gap:12px;padding:0 24px;border-bottom:1px solid var(--line)}
-.bar i{width:16px;height:16px;border-radius:50%;background:#dccfc6}
-.url{margin-left:24px;flex:1;height:38px;border-radius:19px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;padding:0 20px;font:500 20px 'DM Mono';color:var(--soft)}
-.app{position:absolute;left:0;top:62px;bottom:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
-.app .logo{font-weight:800;font-size:58px}.app .logo span{color:var(--soft)}
-.ask{width:640px;height:76px;border-radius:38px;border:2px solid var(--line);display:flex;align-items:center;padding:0 32px;font-size:26px;color:var(--soft)}
-#dev{position:absolute;top:62px;bottom:0;right:0;width:760px;background:var(--term);color:#e9e0da;font:400 21px/1.75 'DM Mono';padding:26px 30px}
-#dev .tabs{display:flex;gap:28px;color:#8f7f75;font-size:18px;border-bottom:1px solid #3a2d26;padding-bottom:12px;margin-bottom:16px}#dev .tabs .on{color:#fff;border-bottom:2px solid #fff;padding-bottom:10px}
-.ln{white-space:pre;color:#cbbdb3}.ln .n{color:#6d5c52;display:inline-block;width:38px}.k{color:#f0b9a8}.s{color:#e9d6a6}
-#keyhl{position:absolute;border:3px solid var(--red);border-radius:8px;background:rgba(217,45,32,.18)}
-#keyfly{font:500 34px 'DM Mono';color:#fff;background:var(--red);padding:10px 22px;border-radius:12px;white-space:nowrap;box-shadow:0 20px 60px rgba(217,45,32,.35)}
-.keycap{width:120px;height:110px;border-radius:18px;background:#fff;border:2px solid var(--line);box-shadow:0 8px 0 #dccfc6,0 20px 40px rgba(0,0,0,.12);font:700 44px Saira;display:flex;align-items:center;justify-content:center}
-#cursor{width:34px;height:34px}
-/* bill */
-#bill{left:420px;top:190px;width:800px;height:560px;border-radius:28px;background:#fff;box-shadow:0 40px 120px rgba(43,26,16,.16),0 0 0 1px var(--line);padding:46px 56px}
-#bill .t{font-weight:600;font-size:30px;color:var(--soft)}#bill .amt{font-weight:800;font-size:132px;letter-spacing:-4px;margin-top:6px;font-variant-numeric:tabular-nums}
-#bill svg{position:absolute;left:56px;bottom:46px}
+.win{border-radius:26px;background:#fff;box-shadow:0 2px 0 rgba(43,26,16,.04),0 50px 120px -20px rgba(43,26,16,.28),0 0 0 1px rgba(43,26,16,.08);overflow:hidden}
+.chrome{height:64px;background:#f7f3f0;display:flex;align-items:center;gap:11px;padding:0 24px;border-bottom:1px solid var(--line)}
+.chrome i{width:15px;height:15px;border-radius:50%;background:#ff5f57}.chrome i+i{background:#febc2e}.chrome i+i+i{background:#28c840}
+.url{margin-left:26px;width:560px;height:38px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 16px;font:500 19px 'Instrument Sans';color:var(--soft)}
+.url .ico{width:16px;height:16px;color:#b6a194}
+#app{position:absolute;left:0;top:64px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+.brand{display:flex;align-items:center;gap:16px;font-weight:700;font-size:50px;letter-spacing:-1.5px}
+.ask{width:560px;height:72px;border-radius:20px;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 26px;font-size:24px;color:#a8968a;box-shadow:0 10px 30px rgba(43,26,16,.06)}
+.ask b{width:48px;height:48px;border-radius:14px;background:var(--ink);display:flex;align-items:center;justify-content:center;color:#fff}.ask b .ico{width:22px;height:22px}
+#dev{position:absolute;top:64px;bottom:0;right:0;width:780px;background:#1d1714;color:#e9e0da;font:400 21px/1.9 'Fragment Mono';padding:22px 0}
+#dev .tabs{display:flex;gap:30px;color:#8f7f75;font:500 17px 'Instrument Sans';border-bottom:1px solid #342823;padding:0 30px 12px;margin-bottom:14px}#dev .tabs .on{color:#fff;box-shadow:0 14px 0 -12px #8ab4ff}
+.ln{white-space:pre;color:#cbbdb3;padding:0 30px}.ln .n{color:#5f5049;display:inline-block;width:40px}.k{color:#ff9e8a}.s{color:#e7cf95}.fn{color:#9fc3ff}
+#keyhl{position:absolute;border-radius:6px;background:rgba(229,52,42,.28);box-shadow:0 0 0 2px var(--red)}
+.keycap{width:150px;height:140px;border-radius:24px;background:linear-gradient(#fff,#f3ede9);box-shadow:inset 0 -6px 0 #e3d9d2,0 2px 0 #d6cbc3,0 10px 0 #cfc3ba,0 26px 50px rgba(43,26,16,.22);display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;font-weight:600}
+.keycap small{font-size:20px;color:var(--soft)}.keycap span{font-size:46px;letter-spacing:-1px}
+.pill{display:flex;align-items:center;gap:16px;padding:16px 26px 16px 18px;border-radius:20px;background:var(--red);color:#fff;font:400 36px 'Fragment Mono';white-space:nowrap;box-shadow:0 24px 60px rgba(229,52,42,.38),inset 0 1px 0 rgba(255,255,255,.3)}
+.pill .ico{width:40px;height:40px}
+/* globe scene */
+#globe{overflow:visible}
+.card{border-radius:28px;background:#fff;box-shadow:0 40px 100px -20px rgba(43,26,16,.26),0 0 0 1px rgba(43,26,16,.07)}
+#bill{width:640px;padding:36px 40px}
+#bill .top{display:flex;align-items:center;gap:16px;font-weight:600;font-size:26px;color:var(--soft)}
+#amt{font-weight:700;font-size:118px;letter-spacing:-4px;margin:14px 0 4px;font-variant-numeric:tabular-nums;line-height:1}
+#bill .sub{font-size:22px;color:#a8968a}
+.toast{width:560px;display:flex;gap:18px;align-items:center;padding:20px 24px;border-radius:22px;background:rgba(255,255,255,.96);box-shadow:0 26px 70px -16px rgba(43,26,16,.3),0 0 0 1px rgba(43,26,16,.07)}
+.toast .t1{font-weight:600;font-size:24px}.toast .t2{font-size:20px;color:var(--soft)}
 /* terminal */
-#term{left:220px;top:80px;width:1480px;height:920px;border-radius:24px;background:var(--term);box-shadow:0 40px 120px rgba(43,26,16,.28);overflow:hidden;color:#efe7e1;font:400 27px/1.5 'DM Mono'}
-#term .bar{background:#261c17;border-bottom:1px solid #33261f}#term .bar i{background:#4a3a31}
-#tbody{padding:34px 48px}
-.prompt{color:#9fd8b5}.dim{color:#8f7f75}
-.f{position:relative;padding:13px 0 13px 60px;border-bottom:1px solid #2e231d}
-.f .x{position:absolute;left:0;top:18px;font-weight:700;font-size:38px}
-.f .tt{font:600 38px Saira;color:#fff;letter-spacing:.2px}.f .wh{color:#a8968a;font-size:25px}
-.chip{display:inline-block;margin-top:6px;font:500 19px 'DM Mono';color:#9ad9ff;border:1px solid #2f5a72;border-radius:8px;padding:2px 10px}
-#sum{margin-top:28px;font:700 42px Saira}
-#ai{left:1180px;top:440px;width:680px;border-radius:24px;background:#fff;box-shadow:0 30px 90px rgba(0,0,0,.3);padding:30px 36px;font-size:30px;line-height:1.4}
-#ai .who{font-weight:700;font-size:22px;color:var(--soft);margin-bottom:10px}
+#term{width:1500px;height:900px;border-radius:28px;background:var(--term);box-shadow:0 60px 140px -20px rgba(23,17,14,.55),0 0 0 1px rgba(0,0,0,.4);overflow:hidden;color:#efe7e1}
+#term .chrome{background:#211915;border-bottom:1px solid #2d221d}
+#term .ttl{flex:1;text-align:center;font:500 18px 'Instrument Sans';color:#8f7f75;margin-right:70px}
+#tb{padding:34px 50px;font:400 28px/1.5 'Fragment Mono'}
+.pr{color:#8fd4a8}.dim{color:#8f7f75}
+#scan{height:4px;border-radius:2px;background:#2d221d;margin:16px 0 8px;overflow:hidden}#scan i{display:block;height:100%;background:#efe7e1}
+.row{position:relative;display:flex;align-items:center;gap:24px;padding:18px 20px;margin:0 -20px;border-radius:18px}
+.row .tile{width:64px;height:64px;flex:none;border-radius:16px}
+.row .tx{flex:1;min-width:0}.row .tt{font:600 34px 'Instrument Sans';letter-spacing:-.5px;color:#fff;white-space:nowrap}.row .wh{font:400 21px 'Fragment Mono';color:#a8968a;margin-top:2px}
+.st{flex:none;display:flex;align-items:center;gap:10px;font:600 20px 'Instrument Sans';padding:9px 16px 9px 12px;border-radius:12px;letter-spacing:.5px}
+.st .ico{width:24px;height:24px}
+.st.bad{background:rgba(229,52,42,.16);color:#ff7b70}.st.ok{background:rgba(47,191,113,.16);color:#6ee09b}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:10px;font:500 19px 'Instrument Sans';color:#cfe3ff;background:rgba(138,180,255,.14);border:1px solid rgba(138,180,255,.35);border-radius:10px;padding:6px 14px}.cta .ico{width:18px;height:18px}
+#sum{margin-top:22px;font:700 44px 'Instrument Sans';letter-spacing:-1px}
+#aiw{width:640px;padding:28px 30px;border-radius:26px;background:#fff;box-shadow:0 50px 120px -20px rgba(0,0,0,.5)}
+#aiw .hd{display:flex;align-items:center;gap:14px;font-weight:600;font-size:24px;margin-bottom:18px}
+.msg{border-radius:18px;padding:16px 20px;font-size:23px;line-height:1.4}
+.msg.me{background:#f4efeb;color:var(--ink);margin-left:60px}
+.msg.ai{background:#fff;border:1px solid var(--line);margin-top:14px;margin-right:30px}
+#chip{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;background:#8ab4ff;color:#0f1b33;font:600 20px 'Instrument Sans';white-space:nowrap;box-shadow:0 14px 30px rgba(0,0,0,.3)}#chip .ico{width:20px;height:20px}
 /* end */
-#end{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
-.lock{display:flex;align-items:center;gap:34px}
-.word2{font-weight:800;font-size:150px;letter-spacing:-5px}
-.cmd{font:500 46px 'DM Mono';background:var(--term);color:#fff;border-radius:18px;padding:18px 40px}
-.cmd span{color:#9fd8b5}
-.meta{font-weight:500;font-size:36px;color:var(--soft)}
+.word{font-weight:700;font-size:170px;letter-spacing:-7px;line-height:1}
+.cmd{white-space:nowrap;display:flex;align-items:center;gap:18px;font:400 46px 'Fragment Mono';background:var(--term);color:#fff;border-radius:22px;padding:20px 36px;box-shadow:0 30px 70px -20px rgba(23,17,14,.5)}
+.cmd .pr{color:#8fd4a8}
+.meta{font-weight:500;font-size:34px;color:var(--soft);white-space:nowrap}
+#ring{border-radius:50%;border:3px solid var(--green)}
+#cursor{width:46px;height:46px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
 </style>
-<div id="grid"></div><div id="stage">
-  <div id="s1" class="abs c"><div class="h1" id="h1"></div><div class="h2" id="h2" style="text-align:center;margin-top:26px">Before you launch it, check who else can use it.</div></div>
+<div id="view">
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></svg>
+<div id="world">
+  <div id="bg"></div>
 
-  <div id="browser" class="abs">
-    <div class="bar"><i></i><i></i><i></i><div class="url">https://my-ai-app.vercel.app</div></div>
-    <div class="app" id="app"><div class="logo">chat<span>buddy</span></div><div class="ask">Ask me anything…</div></div>
-    <div id="dev">
-      <div class="tabs"><span>Elements</span><span>Console</span><span class="on">Sources</span><span>Network</span></div>
-      <div class="ln"><span class="n">1</span><span class="k">import</span> { useState } <span class="k">from</span> <span class="s">"react"</span></div>
-      <div class="ln"><span class="n">2</span></div>
-      <div class="ln" id="keyline"><span class="n">3</span><span class="k">const</span> key = <span class="s" id="keystr">"sk-proj-9fX2mQ7tLw…"</span></div>
-      <div class="ln"><span class="n">4</span></div>
-      <div class="ln"><span class="n">5</span><span class="k">export async function</span> ask(q) {</div>
-      <div class="ln"><span class="n">6</span>  <span class="k">return</span> fetch(<span class="s">"https://api.openai.com/v1/…"</span>, {</div>
-      <div class="ln"><span class="n">7</span>    headers: { Authorization: <span class="s">`Bearer ${key}`</span> }</div>
-      <div class="ln"><span class="n">8</span>  })</div>
-      <div class="ln"><span class="n">9</span>}</div>
-      <div id="keyhl"></div>
+  <!-- A: title at (0,0) -->
+  <div id="A" class="abs" style="left:0;top:0">
+    <div id="t1" class="abs title" style="left:0;top:-70px;transform:translate(-50%,-50%)"></div>
+    <div id="t2" class="abs kicker" style="left:0;top:60px;transform:translateX(-50%)"></div>
+  </div>
+
+  <!-- B: browser at (2400,0) -->
+  <div id="B" class="abs" style="left:2400px;top:0">
+    <div id="hb" class="abs head" style="left:-720px;top:-470px"></div>
+    <div id="browser" class="abs win" style="left:-720px;top:-340px;width:1440px;height:760px">
+      <div class="chrome"><i></i><i></i><i></i><div class="url"><span class="ico" data-i="lock-simple-open"></span>chatbuddy.vercel.app</div></div>
+      <div id="app"><div class="brand"><div class="tile" style="width:64px;height:64px;background:linear-gradient(135deg,#4a2d1c,#2b1a10)"><span class="ico" data-i="sparkle"></span></div>chatbuddy</div><div class="ask">Ask me anything<b><span class="ico" data-i="lightning"></span></b></div></div>
+      <div id="dev">
+        <div class="tabs"><span>Elements</span><span>Console</span><span class="on">Sources</span><span>Network</span></div>
+        <div class="ln"><span class="n">1</span><span class="k">import</span> { useState } <span class="k">from</span> <span class="s">"react"</span></div>
+        <div class="ln"><span class="n">2</span></div>
+        <div class="ln"><span class="n">3</span><span class="k">const</span> key = <span class="s" id="keystr">"sk-proj-9fX2mQ7tLw..."</span></div>
+        <div class="ln"><span class="n">4</span></div>
+        <div class="ln"><span class="n">5</span><span class="k">export async function</span> <span class="fn">ask</span>(q) {</div>
+        <div class="ln"><span class="n">6</span>  <span class="k">return</span> <span class="fn">fetch</span>(<span class="s">"api.openai.com/v1/..."</span>, {</div>
+        <div class="ln"><span class="n">7</span>    headers: { Authorization: <span class="s">`Bearer ${key}`</span> }</div>
+        <div class="ln"><span class="n">8</span>  })</div>
+        <div class="ln"><span class="n">9</span>}</div>
+        <div id="keyhl"></div>
+      </div>
+    </div>
+    <div id="f12" class="abs keycap" style="left:560px;top:300px"><small>fn</small><span>F12</span></div>
+  </div>
+
+  <!-- C: globe + bill at (2400,1700) -->
+  <div id="C" class="abs" style="left:2400px;top:1700px">
+    <div id="hc" class="abs head" style="left:-860px;top:-470px"></div>
+    <svg id="globe" class="abs" style="left:-860px;top:-330px" width="700" height="700" viewBox="-350 -350 700 700"></svg>
+    <div id="bill" class="abs card" style="left:20px;top:-330px">
+      <div class="top"><div class="tile" style="width:52px;height:52px;background:linear-gradient(135deg,#ff6a5c,#d4231a)"><span class="ico" data-i="credit-card"></span></div>OpenAI API usage, this month</div>
+      <div id="amt">$0.00</div><div class="sub">Your usual: about $12</div>
+      <svg width="560" height="150" viewBox="0 0 560 150" style="margin-top:20px;overflow:visible"><path id="chartfill" fill="rgba(229,52,42,.10)"/><path id="chart" fill="none" stroke="#e5342a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div id="toasts" class="abs" style="left:60px;top:170px"></div>
+  </div>
+
+  <!-- D: terminal at (4800,1700) -->
+  <div id="D" class="abs" style="left:4800px;top:1700px">
+    <div id="term" class="abs" style="left:-750px;top:-450px">
+      <div class="chrome"><i></i><i></i><i></i><div class="ttl">~/chatbuddy</div></div>
+      <div id="tb">
+        <div><span class="pr">~/chatbuddy $</span> <span id="cmdt"></span><span id="caret" style="display:inline-block;width:15px;height:32px;background:#efe7e1;vertical-align:-5px;margin-left:2px"></span></div>
+        <div id="scan"><i></i></div>
+        <div id="scanl" class="dim" style="font-size:22px"></div>
+        <div id="rows" style="margin-top:14px"></div>
+        <div id="sum"></div>
+      </div>
+    </div>
+    <div id="aiw" class="abs" style="left:240px;top:-300px">
+      <div class="hd"><div class="tile" style="width:48px;height:48px;background:linear-gradient(135deg,#4a2d1c,#2b1a10)"><span class="ico" data-i="sparkle"></span></div>Your AI</div>
+      <div class="msg me" id="mme">My OpenAI key is in src/chat.js, which runs in the browser. Move the call to a server route and read the key from an environment variable.</div>
+      <div class="msg ai" id="mai"></div>
+    </div>
+    <div id="chip" class="abs"><span class="ico" data-i="copy"></span>Copied fix</div>
+    <!-- E: lockup on the same spot -->
+    <div id="E" class="abs" style="left:0;top:0">
+      <div id="ring" class="abs"></div>
+      <div id="lock" class="abs" style="left:0;top:-120px;display:flex;align-items:center;gap:34px;transform:translate(-50%,-50%)">
+        <svg id="mark" width="168" height="190" viewBox="0 0 150 170"><path id="shield" d="M75 8 L138 31 V80 C138 122 111 150 75 162 C39 150 12 122 12 80 V31 Z" fill="#2b1a10" stroke="#2b1a10" stroke-width="10" stroke-linejoin="round"/><path id="tick" d="M46 86 L67 107 L106 64" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div id="wm" class="word">launch<span class="serif" style="font-size:186px;letter-spacing:-4px">safe</span></div>
+      </div>
+      <div id="ecmd" class="abs cmd" style="left:0;top:70px;transform:translateX(-50%)"><span class="pr">$</span>npx launchsafe</div>
+      <div id="em1" class="abs meta" style="left:0;top:205px;transform:translateX(-50%)">Free and open source. Nothing leaves your computer.</div>
+      <div id="em2" class="abs meta" style="left:0;top:262px;transform:translateX(-50%);color:var(--ink);font-weight:600">github.com/yahiajad/launchsafe</div>
     </div>
   </div>
-  <div id="f12" class="abs keycap">F12</div>
-  <svg id="cursor" class="abs" viewBox="0 0 24 24"><path d="M3 2l16 9.5-7 1.6-3.6 6.9z" fill="#2b1a10" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
-  <div id="keyfly" class="abs">sk-proj-9fX2mQ7tLw…</div>
 
-  <div id="bill" class="abs"><div class="t">OpenAI usage this month</div><div class="amt" id="amt">$0.00</div>
-    <svg width="688" height="200" viewBox="0 0 688 200"><path id="chart" d="M0 190 L120 188 L240 186 L330 182 L400 170 L460 150 L520 112 L575 70 L630 34 L688 8" fill="none" stroke="#d92d20" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-
-  <div id="term" class="abs">
-    <div class="bar"><i></i><i></i><i></i></div>
-    <div id="tbody">
-      <div><span class="prompt">~/my-ai-app $</span> <span id="cmd"></span><span id="caret" style="display:inline-block;width:14px;height:30px;background:#efe7e1;vertical-align:-4px"></span></div>
-      <div id="thead" class="dim" style="margin:14px 0 6px">launchsafe  checked 41 files in this folder</div>
-      <div id="flist"></div>
-      <div id="sum"></div>
-    </div>
-  </div>
-  <div id="ai" class="abs"><div class="who">Pasted to your AI</div><div id="aitext">"My OpenAI key is in src/chat.js, which runs in the browser. Move the call to a server route and read the key from an environment variable."</div></div>
-
-  <div id="end" class="abs">
-    <div class="lock"><svg id="mark" width="150" height="170" viewBox="0 0 150 170"><path id="shield" d="M75 6 L140 30 V80 C140 124 112 152 75 164 C38 152 10 124 10 80 V30 Z" fill="none" stroke="#2b1a10" stroke-width="12" stroke-linejoin="round"/><path id="tick" d="M44 86 L66 108 L108 62" fill="none" stroke="#17804a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="word2" id="w2">launchsafe</div></div>
-    <div class="cmd" id="endcmd"><span>$</span> npx launchsafe</div>
-    <div class="meta" id="meta1">Free. Open source. Nothing leaves your computer.</div>
-    <div class="meta" id="meta2" style="color:var(--ink);font-weight:600">github.com/yahiajad/launchsafe</div>
-  </div>
-  <div class="toast" id="t0"><b>Usage alert</b>You reached your $120 monthly limit</div><div class="toast" id="t1"><b>Billing</b>Your card was charged $1,000.00</div><div class="toast" id="t2"><b>Security</b>Unusual requests from 14 countries</div>
-  <div id="cap" class="abs cap"></div>
-</div><div id="flash"></div>
+  <div id="pill" class="abs pill"><span class="ico" data-i="key"></span>sk-proj-9fX2mQ7tLw...</div>
+  <svg id="cursor" class="abs" viewBox="0 0 28 28"><path d="M6 3 L6 23 L11 18.2 L14.3 25.6 L17.6 24.2 L14.4 17 L21 17 Z" fill="#111" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+</div>
+</div>
 <script>
 const $ = id => document.getElementById(id);
+document.querySelectorAll('[data-i]').forEach(e => e.innerHTML = ICON[e.dataset.i]);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const seg = (t, a, b) => clamp((t - a) / (b - a));
-const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-const expo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
-const back = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 const lerp = (a, b, x) => a + (b - a) * x;
-const show = (el, o, tf = '') => { el.style.opacity = o; el.style.transform = tf; el.style.visibility = o > 0.001 ? 'visible' : 'hidden'; };
+const eo = x => 1 - Math.pow(1 - x, 3), eo5 = x => 1 - Math.pow(1 - x, 5);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eio5 = x => x < .5 ? 16 * x ** 5 : 1 - Math.pow(-2 * x + 2, 5) / 2;
+const expo = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+// damped spring, u in seconds since start; settles in about 0.7 s with one soft overshoot
+const spr = (t, t0, k = 1) => { const u = (t - t0) * k; return u <= 0 ? 0 : 1 - Math.exp(-7.5 * u) * Math.cos(11 * u) - Math.exp(-7.5 * u) * (7.5 / 11) * Math.sin(11 * u); };
+const vis = (el, o) => { el.style.opacity = o; el.style.visibility = o > 0.002 ? 'visible' : 'hidden'; };
+const R = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
 
-const WORDS = ['You', 'built', 'an', 'app', 'with', 'AI.'];
-$('h1').innerHTML = WORDS.map(w => `<span class="word">${w}</span>`).join('');
-const FIND = [
-  ['Your OpenAI API key is in code that runs in the browser', 'src/chat.js:3   anyone can press F12 and spend your money'],
-  ['Your "profiles" table has no Row Level Security', 'supabase/migrations/001.sql   anyone can read or wipe it'],
-  ['Your .env file is saved in git', '.env   every key inside is public on GitHub'],
-  ['Your Firebase database is open to everyone', 'firestore.rules:4   no login needed to read or overwrite'],
+// words with blur-in reveal
+const words = (el, html) => { el.innerHTML = html.split(' ').map(w => `<span class="w">${w}</span>`).join(' '); return [...el.children]; };
+const W1 = words($('t1'), 'You built an app <span class="serif">with</span> AI.'.replace('<span class="serif">with</span>', '§'));
+W1.forEach(w => { if (w.textContent === '§') { w.innerHTML = '<span class="serif">with</span>'; } });
+const W2 = words($('t2'), 'It works. Now check who else can use it.');
+const WB = words($('hb'), 'Anyone can press F12 and copy your <span class="r">key.</span>'.replace('<span class="r">key.</span>', '¤'));
+WB.forEach(w => { if (w.textContent === '¤') w.innerHTML = '<span class="r">key.</span>'; });
+const WC = words($('hc'), 'Bots scan for keys like this <span class="serif">all day.</span>'.replace('<span class="serif">all day.</span>', '¶'));
+WC.forEach(w => { if (w.textContent === '¶') w.innerHTML = '<span class="serif">all&nbsp;day.</span>'; });
+const reveal = (ws, t, t0, gap = 0.07) => ws.forEach((w, i) => { const s = spr(t, t0 + i * gap, 1.1), b = clamp(1 - seg(t, t0 + i * gap, t0 + i * gap + 0.35)); w.style.opacity = clamp(s * 1.6); w.style.transform = `translateY(${(1 - s) * 60}px)`; w.style.filter = b > 0.01 ? `blur(${b * 14}px)` : 'none'; });
+const hide = (ws, t, t0, gap = 0.04) => ws.forEach((w, i) => { const p = eio(seg(t, t0 + i * gap, t0 + i * gap + 0.35)); if (p > 0) { w.style.opacity = 1 - p; w.style.transform = `translateY(${-p * 40}px)`; w.style.filter = `blur(${p * 10}px)`; } });
+
+// globe dots (fibonacci sphere)
+const G = $('globe'), GR = 300, GD = [];
+for (let i = 0; i < 900; i++) { const y = 1 - (i / 899) * 2, r = Math.sqrt(1 - y * y), th = i * 2.39996; GD.push([Math.cos(th) * r, y, Math.sin(th) * r]); }
+G.innerHTML = `<defs><radialGradient id="gg" cx="40%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f4eeea"/></radialGradient></defs><circle r="${GR}" fill="url(#gg)" stroke="#e6dcd5" stroke-width="2"/><g id="gdots"></g><g id="garcs"></g><g id="gcore"></g>`;
+const gd = G.querySelector('#gdots'); GD.forEach(() => gd.insertAdjacentHTML('beforeend', '<circle r="3"/>'));
+const ARCS = Array.from({ length: 22 }, (_, i) => ({ lat: (R() - .5) * 2.4, lon: R() * 6.28, t0: 10.5 + i * 0.13 + R() * 0.2 }));
+const ga = G.querySelector('#garcs'); ARCS.forEach(() => ga.insertAdjacentHTML('beforeend', '<g><path fill="none" stroke="#e5342a" stroke-width="2.5" stroke-linecap="round"/><circle r="6" fill="#e5342a"/><circle r="5" fill="#e5342a"/></g>'));
+G.querySelector('#gcore').innerHTML = `<circle id="gpulse" r="40" fill="none" stroke="#e5342a" stroke-width="3"/><g id="gkey"><circle r="44" fill="#e5342a"/><g transform="translate(-24,-24) scale(.1875)" fill="#fff">${ICON.key.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g></g>`;
+
+// toasts
+const TO = [['bell-ringing', 'Usage limit reached', 'You passed your $120 monthly limit'], ['credit-card', 'Card charged $1,000.00', 'Automatic top-up for API credits'], ['warning-circle', 'Unusual activity', 'Requests from 14 countries in 1 hour']];
+$('toasts').innerHTML = TO.map(([i, a, b], k) => `<div class="toast abs" id="to${k}" style="left:0;top:${k * 118}px"><div class="tile" style="width:56px;height:56px;flex:none;background:linear-gradient(135deg,#ff6a5c,#d4231a)"><span class="ico">${ICON[i]}</span></div><div><div class="t1">${a}</div><div class="t2">${b}</div></div></div>`).join('');
+
+// terminal rows
+const ROWS = [
+  ['brand-openai', '#10a37f', 'Your OpenAI key ships to every visitor\'s browser', 'src/chat.js:3', true],
+  ['brand-supabase', '#3ecf8e', 'Your "profiles" table has no Row Level Security', 'supabase/migrations/001_init.sql', false],
+  ['file-lock', '#8a6a58', 'Your .env file is committed to git', '.env', false],
+  ['brand-firebase', '#ff9100', 'Your Firebase database is open to everyone', 'firestore.rules:4', false],
 ];
-$('flist').innerHTML = FIND.map(([a, b], i) => `<div class="f" id="f${i}"><span class="x" id="x${i}">✗</span><div class="tt">${a}</div><div class="wh">${b}</div>${i === 0 ? '<span class="chip" id="chip">Paste this to your AI ↗</span>' : ''}</div>`).join('');
-const CAPS = [[4.6, 9.9, 'Anyone can press <b>F12</b> and copy your API key.'], [10.0, 13.9, 'Bots scan live sites for keys like this <b>all day</b>.'], [14.0, 15.6, 'One command finds them first.']];
+$('rows').innerHTML = ROWS.map(([ic, col, a, b, cta], i) => `<div class="row" id="r${i}"><div class="tile" style="background:#2a201b;color:${col}"><span class="ico">${ICON[ic]}</span></div><div class="tx"><div class="tt" id="rt${i}">${a}</div><div class="wh">${b}</div>${cta ? `<div class="cta" id="cta"><span class="ico">${ICON.copy}</span>Paste this to your AI</div>` : ''}</div><div class="st bad" id="st${i}"><span class="ico">${ICON['x-circle']}</span><span>RED</span></div></div>`).join('');
 
-window.render = t => {
-  const K = $('keystr'), kx = K.offsetLeft, ky = K.offsetTop, kw = K.offsetWidth, kh = K.offsetHeight;
-  const KX = 260 + 640 + kx, KY = 150 + 62 + ky;
-  // gentle global camera drift
-  const shake = (a, d) => { const k = seg(t, a, a + d); return k > 0 && k < 1 ? (1 - k) * (1 - k) : 0; };
-  const sh = 14 * shake(7.85, .5) + 10 * shake(12.4, .5) + 6 * shake(13.0, .4);
-  const zoom = 1 + 0.012 * Math.sin(t * 0.35) + 0.06 * eio(seg(t, 7.0, 7.9)) * (1 - eio(seg(t, 8.0, 8.9)));
-  $('stage').style.transform = `scale(${zoom}) translate(${4 * Math.sin(t * 0.21) + sh * Math.sin(t * 97)}px, ${3 * Math.cos(t * 0.27) + sh * Math.cos(t * 83)}px)`;
-  $('grid').style.transform = `translate(${-t * 9}px, ${-t * 5}px)`;
-  $('grid').style.opacity = 0.9 - 0.9 * seg(t, 27.4, 28.2);
-  $('flash').style.opacity = Math.max(shake(7.85, .9), 0.55 * shake(12.4, .9), 0.3 * Math.sin(seg(t, 11.0, 13.6) * Math.PI));
-  [10.9, 11.7, 12.4].forEach((a, i) => { const p = back(seg(t, a, a + .45)), o = eio(seg(t, 13.5 + i * .06, 13.9 + i * .06)); show($('t' + i), clamp(p * 1.5) * (1 - o), `translateX(${(1 - p) * 140 + o * 200}px)`); $('t' + i).style.top = `${230 + i * 140}px`; });
-
-  // S1 headline
-  const out1 = eio(seg(t, 3.3, 4.1));
-  show($('s1'), 1 - out1, `translate(-50%, calc(-50% - ${out1 * 120}px)) scale(${1 - out1 * .15})`);
-  [...$('h1').children].forEach((w, i) => { const p = back(seg(t, 0.25 + i * 0.16, 0.75 + i * 0.16)); w.style.opacity = clamp(p * 1.4); w.style.transform = `translateY(${(1 - p) * 70}px)`; });
-  const p2 = eo(seg(t, 1.7, 2.4)); $('h2').style.opacity = p2; $('h2').style.transform = `translateY(${(1 - p2) * 24}px)`;
-
-  // S2 browser
-  const bin = expo(seg(t, 3.6, 4.6)), bout = eio(seg(t, 9.7, 10.4));
-  show($('browser'), bin * (1 - bout), `translateY(${(1 - bin) * 500}px) scale(${lerp(.92, 1, bin) - bout * .25}) rotateX(${(1 - bin) * 12}deg)`);
-  const devp = expo(seg(t, 5.7, 6.4));
-  $('dev').style.transform = `translateX(${(1 - devp) * 780}px)`;
-  $('app').style.width = `${1400 - devp * 760}px`;
-  // F12 keycap press
-  const fk = seg(t, 5.0, 6.0), fkIn = back(seg(t, 5.0, 5.35)), press = Math.sin(seg(t, 5.4, 5.6) * Math.PI);
-  show($('f12'), fk > 0 && fk < 1 ? Math.min(fkIn, 1 - seg(t, 5.8, 6.0)) : 0, `translate(1600px, 820px) scale(${fkIn}) translateY(${press * 8}px)`);
-  // cursor to key line
-  const cm = eio(seg(t, 6.5, 7.3)), cvis = seg(t, 6.3, 6.5) * (1 - seg(t, 9.6, 9.8));
-  show($('cursor'), cvis, `translate(${lerp(1500, KX + kw * .55, cm)}px, ${lerp(900, KY + kh * .6, cm)}px)`);
-  // highlight sweep on the key
-  const hl = eo(seg(t, 7.3, 7.9));
-  Object.assign($('keyhl').style, { left: `${kx - 8}px`, top: `${ky - 3}px`, height: `${kh + 6}px`, width: `${hl * (kw + 16)}px`, opacity: hl > 0 ? 1 : 0 });
-  // key lifts out and flies up
-  const kf = expo(seg(t, 8.1, 8.9)), kfly = eio(seg(t, 10.0, 10.9));
-  show($('keyfly'), seg(t, 8.0, 8.1) * (1 - seg(t, 10.8, 11.0)), `translate(${lerp(lerp(KX - 20, 700, kf), 760, kfly)}px, ${lerp(lerp(KY - 8, 90, kf), 260, kfly)}px) scale(${lerp(.62, 1.6, kf) * lerp(1, .5, kfly)}) rotate(${(1 - kf) * -6}deg)`);
-
-  // S3 bill
-  const bi = back(seg(t, 10.2, 10.9)), bo = eio(seg(t, 13.6, 14.2));
-  show($('bill'), clamp(bi * 1.5) * (1 - bo), `scale(${lerp(.85, 1, bi) * (1 - bo * .2)}) translateY(${bo * -80}px)`);
-  const cnt = eio(seg(t, 10.9, 13.2)) ** 2.2;
-  $('amt').textContent = '$' + (cnt * 4182.77).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  $('amt').style.color = cnt > .3 ? 'var(--red)' : 'var(--ink)';
-  const ch = $('chart'), L = ch.getTotalLength(); ch.style.strokeDasharray = L; ch.style.strokeDashoffset = L * (1 - eio(seg(t, 10.9, 13.2)));
-
-  // S4 terminal
-  const ti = expo(seg(t, 14.0, 14.9)), to = eio(seg(t, 27.0, 27.8));
-  show($('term'), ti * (1 - to), `translateY(${(1 - ti) * 300}px) scale(${lerp(.9, 1, ti) - to * .1})`);
-  const CMD = 'npx launchsafe', typed = Math.floor(seg(t, 15.0, 16.0) * CMD.length);
-  $('cmd').textContent = CMD.slice(0, typed);
-  $('caret').style.opacity = t < 16.3 && Math.floor(t * 2.4) % 2 === 0 ? 1 : (t < 16.3 ? .25 : 0);
-  $('thead').style.opacity = seg(t, 16.4, 16.7);
-  const fixed = i => seg(t, 23.4 + i * 0.55, 23.8 + i * 0.55);
-  FIND.forEach((_, i) => {
-    const p = expo(seg(t, 16.9 + i * 0.85, 17.6 + i * 0.85)), el = $('f' + i), x = $('x' + i), fx = fixed(i);
-    el.style.opacity = p; el.style.transform = `translateX(${(1 - p) * -60}px)`;
-    x.textContent = fx > .5 ? '✓' : '✗'; x.style.color = fx > .5 ? '#5fd38d' : '#ff6b5e';
-    x.style.transform = `scale(${1 + Math.sin(fx * Math.PI) * .6})`;
-    el.querySelector('.tt').style.color = fx > .5 ? '#8f7f75' : '#fff';
-    el.querySelector('.tt').style.textDecoration = fx > .5 ? 'line-through' : 'none';
-  });
-  const chip = $('chip'); const cp = Math.sin(seg(t, 20.6, 21.2) * Math.PI); chip.style.transform = `scale(${1 + cp * .15})`; chip.style.background = cp > .05 ? 'rgba(154,217,255,.15)' : 'transparent';
-  const s1 = seg(t, 20.2, 20.6), s2 = seg(t, 25.8, 26.2);
-  $('sum').innerHTML = s2 > 0 ? '<span style="color:#5fd38d">✓ Nothing that gets you robbed.</span>' : '<span style="color:#ff6b5e">4 things could get you robbed.</span> <span class="dim" style="font:400 26px DM Mono">Fix these before you launch.</span>';
-  $('sum').style.opacity = s2 > 0 ? s2 : s1; $('sum').style.transform = `translateY(${(1 - (s2 > 0 ? eo(s2) : eo(s1))) * 20}px)`;
-  // AI bubble
-  const ai = back(seg(t, 21.0, 21.6)), aio = eio(seg(t, 22.9, 23.3));
-  show($('ai'), clamp(ai * 1.5) * (1 - aio), `translate(${(1 - ai) * 120}px, ${(1 - ai) * 40}px) scale(${lerp(.8, 1, ai)})`);
-
-  // S5 end lockup
-  const e = seg(t, 27.6, 32);
-  show($('end'), seg(t, 27.6, 28.0), '');
-  const shd = $('shield'), SL = shd.getTotalLength(); shd.style.strokeDasharray = SL; shd.style.strokeDashoffset = SL * (1 - eio(seg(t, 27.7, 28.6)));
-  const tk = $('tick'), TL = tk.getTotalLength(); tk.style.strokeDasharray = TL; tk.style.strokeDashoffset = TL * (1 - eo(seg(t, 28.5, 29.0)));
-  const w2 = expo(seg(t, 28.0, 28.8)); $('w2').style.opacity = w2; $('w2').style.transform = `translateX(${(1 - w2) * -40}px)`; $('w2').style.letterSpacing = `${lerp(10, -5, w2)}px`;
-  [['endcmd', 29.0], ['meta1', 29.5], ['meta2', 29.9]].forEach(([id, a]) => { const p = back(seg(t, a, a + 0.5)); $(id).style.opacity = clamp(p * 1.5); $(id).style.transform = `translateY(${(1 - p) * 30}px)`; });
-
-  // captions
-  const c = CAPS.find(([a, b]) => t >= a && t < b);
-  if (c) { const p = Math.min(eo(seg(t, c[0], c[0] + .4)), 1 - seg(t, c[1] - .3, c[1])); $('cap').innerHTML = c[2]; $('cap').style.opacity = p; $('cap').style.transform = `translateY(${(1 - p) * 20}px)`; }
-  else $('cap').style.opacity = 0;
+// measure positions once (offsets ignore transforms)
+const off = el => { let x = 0, y = 0; for (let e = el; e && e.id !== 'world'; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return [x, y]; };
+let KS, KX, KY, KW, KH, PW, PH, CX, CY, AIX, AIY, KF, measured = false;
+const measure = () => {
+  KS = $('keystr'); [KX, KY] = off(KS); KW = KS.offsetWidth; KH = KS.offsetHeight;
+  Object.assign($('keyhl').style, { left: `${KS.offsetLeft - 6}px`, top: `${KS.offsetTop + 2}px`, height: `${KH - 4}px` });
+  PW = $('pill').offsetWidth; PH = $('pill').offsetHeight;
+  [CX, CY] = off($('cta')); [AIX, AIY] = off($('mme'));
+  buildKF();
 };
-window.DURATION = 32;
+// camera keyframes: t, x, y, zoom, rotation(deg), ease into this key
+const buildKF = () => KF = [
+  [0, 0, -20, 1.14, 0], [3.55, 0, 0, 1.0, 0, eio],
+  [4.25, 2400, 0, 1.0, 0, eio5], [6.55, 2400, 0, 1.0, 0, eio],
+  [7.35, KX + KW / 2, KY + KH / 2, 2.1, -1.5, eio], [8.05, KX + KW / 2 - 40, KY + KH / 2, 2.2, -1.5, eio],
+  [8.75, 2400, -40, 1.0, 0, eio], [9.5, 2400, -40, 1.0, 0, eio],
+  [10.2, 2400, 1700, 1.0, 0, eio5], [13.45, 2400, 1700, 1.04, 0, eio],
+  [14.15, 4800, 1700, 1.0, 0, eio5], [19.4, 4800, 1700, 1.0, 0, eio],
+  [20.1, 4890, 1620, 1.12, 0, eio], [23.2, 4840, 1660, 1.06, 0, eio],
+  [24.0, 4800, 1700, 1.0, 0, eio], [27.0, 4800, 1700, 1.0, 0, eio],
+  [27.9, 4800, 1700 + 30, 1.22, 0, eio], [32, 4800, 1700 + 30, 1.3, 0, eio],
+];
+const cam = t => {
+  let i = 0; while (i < KF.length - 2 && t >= KF[i + 1][0]) i++;
+  const a = KF[i], b = KF[i + 1], p = (b[5] || eio)(seg(t, a[0], b[0]));
+  return [lerp(a[1], b[1], p), lerp(a[2], b[2], p), Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), p)), lerp(a[4], b[4], p)];
+};
+const setCam = t => {
+  const [x, y, z, r] = cam(t), drift = 6;
+  const dx = drift * Math.sin(t * .4), dy = drift * Math.cos(t * .33);
+  $('world').style.transform = `translate(960px,540px) rotate(${r}deg) scale(${z}) translate(${-x + dx}px,${-y + dy}px)`;
+  const [x2, y2, z2] = cam(t + 1 / 120);
+  const vx = Math.abs(x2 - x) * z * 120, vy = Math.abs(y2 - y) * z * 120;
+  const bx = Math.min(34, vx / 420), by = Math.min(34, vy / 420);
+  $('mbg').setAttribute('stdDeviation', `${bx.toFixed(2)} ${by.toFixed(2)}`);
+  $('world').style.filter = bx + by > 0.4 ? 'url(#mb)' : 'none';
+};
+
+window.SFX = [
+  [3.6, 'aff_whoosh_3', -14], [5.05, 'aff_key_1', -10], [5.35, 'kn_interface_maximize_003', -16],
+  [6.4, 'kn_interface_click_001', -16], [7.45, 'kn_interface_error_004', -14], [8.15, 'kn_interface_drop_002', -14],
+  [9.55, 'aff_whoosh_3', -14],   [11.0, 'aff_bell_3', -16], [11.75, 'aff_bell_3', -17], [12.5, 'kn_interface_error_006', -15],
+  [13.5, 'aff_whoosh_3', -14], [14.9, 'aff_typing_3', -6, 0.55], [16.15, 'kn_interface_select_003', -16],
+  [17.0, 'kn_interface_error_001', -18], [17.5, 'kn_interface_error_001', -18], [18.0, 'kn_interface_error_001', -18], [18.5, 'kn_interface_error_001', -18],
+  [20.55, 'kn_interface_click_002', -14], [20.75, 'kn_interface_drop_004', -16], [21.6, 'kn_interface_pluck_001', -16],
+  [23.4, 'aff_typing_3', -18, 0.45], [24.0, 'kn_interface_confirmation_001', -16], [24.5, 'kn_interface_confirmation_001', -16], [25.0, 'kn_interface_confirmation_001', -16], [25.5, 'kn_interface_confirmation_001', -16],
+  [27.95, 'aff_ui_3', -12],
+];
+
+const renderOld = t => {
+  measure();
+  setCam(t);
+  $('bg').style.transform = `translate(${Math.sin(t * .2) * 10}px,${t * -6}px)`;
+
+  // A title
+  reveal(W1, t, 0.25, 0.11); reveal(W2, t, 1.55, 0.06);
+  hide(W1, t, 3.35); hide(W2, t, 3.4, 0.025);
+
+  // B browser
+  reveal(WB, t, 4.35, 0.06); hide(WB, t, 8.9);
+  const bi = spr(t, 3.85, .9);
+  $('browser').style.transform = `perspective(2400px) translateY(${(1 - bi) * 160}px) rotateX(${(1 - bi) * 14}deg) scale(${lerp(.94, 1, clamp(bi))})`;
+  const dv = eo5(seg(t, 5.3, 5.95));
+  $('dev').style.transform = `translateX(${(1 - dv) * 800}px)`; $('app').style.width = `${1440 - dv * 780}px`;
+  const fi = spr(t, 4.75), fpress = Math.sin(seg(t, 5.02, 5.22) * Math.PI), fo = eio(seg(t, 5.6, 5.95));
+  vis($('f12'), clamp(fi * 1.5) * (1 - fo));
+  $('f12').style.transform = `translateY(${(1 - fi) * 80 + fpress * 9 + fo * 40}px) scale(${lerp(.7, 1, clamp(fi)) * (1 - fpress * .03)}) rotate(${(1 - fi) * -8}deg)`;
+  const hl = eo5(seg(t, 7.35, 7.75)); $('keyhl').style.width = `${hl * (KW + 12)}px`; $('keyhl').style.opacity = hl > 0 ? 1 : 0;
+  KS.style.opacity = t > 8.05 ? 0.25 : 1;
+
+  // cursor: B path then D path
+  let cx = null, cy = 0, cv = 0, cclick = 0;
+  if (t < 9) { const m = eio(seg(t, 6.0, 6.9)); cx = lerp(KX + 420, KX + KW * .55, m); cy = lerp(KY + 320, KY + KH * .7, m); cv = seg(t, 5.9, 6.1) * (1 - seg(t, 7.9, 8.1)); cclick = Math.sin(seg(t, 6.95, 7.15) * Math.PI); }
+  else { const m = eio(seg(t, 19.9, 20.5)); cx = lerp(CX + 520, CX + 140, m); cy = lerp(CY + 240, CY + 22, m); cv = seg(t, 19.8, 19.95) * (1 - seg(t, 20.9, 21.1)); cclick = Math.sin(seg(t, 20.5, 20.7) * Math.PI); }
+  vis($('cursor'), cv); $('cursor').style.transform = `translate(${cx - 8}px,${cy - 6}px) scale(${1 - cclick * .15})`;
+
+  // key pill: lifts out of the code, then rides the whip down onto the globe
+  const pl = spr(t, 8.05, .9), pf = eio5(seg(t, 9.5, 10.2)), pg = eio(seg(t, 10.25, 10.6));
+  const sx = KX - 20, sy = KY - 14, mx = 2400 - PW / 2, my = -40 + 250, ex = 2400 - 510 - PW / 2, ey = 1700 + 20 - PH / 2;
+  let px = lerp(sx, mx, clamp(pl)), py = lerp(sy, my, clamp(pl)); px = lerp(px, ex, pf); py = lerp(py, ey, pf);
+  vis($('pill'), seg(t, 8.0, 8.1) * (1 - pg));
+  $('pill').style.transform = `translate(${px}px,${py}px) scale(${lerp(.62, 1.15, clamp(pl)) * lerp(1, .55, pg)}) rotate(${(1 - clamp(pl)) * -5 + Math.sin(t * 3) * 1.5 * (1 - pf)}deg)`;
+
+  // C globe and bill
+  reveal(WC, t, 10.25, 0.06); hide(WC, t, 13.4);
+  const gi = spr(t, 9.9, .9); G.style.transform = `scale(${lerp(.85, 1, clamp(gi))})`; G.style.opacity = clamp(gi * 1.4);
+  const rot = t * 0.35, tilt = 0.35;
+  const proj = (x, y, z) => { const c = Math.cos(rot), s = Math.sin(rot); let X = x * c + z * s, Z = -x * s + z * c; const ct = Math.cos(tilt), st = Math.sin(tilt); const Y = y * ct - Z * st; Z = y * st + Z * ct; return [X * GR, Y * GR, Z]; };
+  [...gd.children].forEach((c, i) => { const [x, y, z] = proj(...GD[i]); c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', z > 0 ? (2 + z * 2.2).toFixed(2) : 1.4); c.setAttribute('fill', z > 0 ? `rgba(43,26,16,${(.25 + z * .5).toFixed(2)})` : 'rgba(43,26,16,.08)'); });
+  [...ga.children].forEach((g, i) => {
+    const A = ARCS[i], [x, y, z] = proj(Math.cos(A.lat) * Math.cos(A.lon), Math.sin(A.lat), Math.cos(A.lat) * Math.sin(A.lon));
+    const p = eo(seg(t, A.t0, A.t0 + .7)), out = 1 - seg(t, 13.3, 13.6), on = z > -0.1 && t > A.t0;
+    const [path, head, src] = g.children; g.style.opacity = on ? out : 0;
+    const qx = x * .55 - y * .25, qy = y * .55 + x * .25 - 80;
+    path.setAttribute('d', `M${x.toFixed(1)} ${y.toFixed(1)} Q${qx.toFixed(1)} ${qy.toFixed(1)} 0 0`);
+    const L = path.getTotalLength(); path.style.strokeDasharray = `${L * p} ${L}`; path.style.opacity = .55;
+    const pt = path.getPointAtLength(L * p); head.setAttribute('cx', pt.x); head.setAttribute('cy', pt.y); head.style.opacity = p < 1 ? 1 : 0;
+    src.setAttribute('cx', x); src.setAttribute('cy', y); src.setAttribute('r', 4 + 5 * Math.sin(seg(t, A.t0, A.t0 + .5) * Math.PI));
+  });
+  const gk = spr(t, 10.3, 1); $('gkey') && G.querySelector('#gkey').setAttribute('transform', `scale(${clamp(gk, 0, 1.3)})`);
+  const pu = (t * 1.6) % 1; const gp = G.querySelector('#gpulse'); gp.setAttribute('r', 44 + pu * 90); gp.style.opacity = t > 10.5 ? (1 - pu) * .6 : 0;
+  const bi2 = spr(t, 10.15, .95), bo = eio(seg(t, 13.35, 13.7));
+  $('bill').style.transform = `translateX(${(1 - clamp(bi2)) * 120}px) scale(${lerp(.96, 1, clamp(bi2))})`; vis($('bill'), clamp(bi2 * 1.6) * (1 - bo));
+  const cn = Math.pow(eio(seg(t, 10.6, 13.1)), 2.1), amt = 12.4 + cn * 4170.37;
+  $('amt').textContent = '$' + amt.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  $('amt').style.color = cn > .08 ? 'var(--red)' : 'var(--ink)';
+  { const N = 40, pts = []; for (let k = 0; k <= N; k++) { const u = k / N, v = u <= cn ? Math.pow(u / Math.max(cn, .001), 3) * cn : null; if (v !== null || k === 0) pts.push([u * 560, 140 - (v || 0) * 130]); }
+    const d = pts.map((p, k) => (k ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' '); $('chart').setAttribute('d', d);
+    const last = pts[pts.length - 1]; $('chartfill').setAttribute('d', d + ` L${last[0]} 145 L0 145 Z`); }
+  [11.0, 11.75, 12.5].forEach((a, k) => { const s = spr(t, a, 1); const el = $('to' + k); vis(el, clamp(s * 1.6) * (1 - bo)); el.style.transform = `translateY(${(1 - clamp(s)) * 50}px) scale(${lerp(.9, 1, clamp(s))})`; });
+
+  // D terminal
+  const ti = spr(t, 13.75, .85), to = eio5(seg(t, 27.0, 27.75));
+  vis($('term'), clamp(ti * 1.5) * (1 - to));
+  $('term').style.transform = `perspective(2600px) translateY(${(1 - ti) * 140}px) rotateX(${(1 - ti) * 10}deg) scale(${lerp(.95, 1, clamp(ti)) * (1 - to * .55)})`;
+  $('term').style.borderRadius = `${28 + to * 200}px`;
+  const CMD = 'npx launchsafe';
+  let typed = Math.floor(seg(t, 14.9, 15.85) * CMD.length); if (t > 23.3) typed = Math.floor(seg(t, 23.35, 23.75) * CMD.length);
+  $('cmdt').textContent = CMD.slice(0, typed);
+  $('caret').style.opacity = (t < 16.1 || (t > 23.2 && t < 23.85)) ? (Math.floor(t * 3) % 2 ? .3 : 1) : 0;
+  const rerun = t > 23.3;
+  const sc = rerun ? eo(seg(t, 23.8, 23.98)) : eo(seg(t, 16.15, 16.85));
+  $('scan').querySelector('i').style.width = `${sc * 100}%`; $('scan').style.opacity = rerun ? 1 : seg(t, 16.1, 16.2);
+  $('scanl').textContent = sc < 1 ? `checking ${Math.floor(sc * 41)} of 41 files` : 'checked 41 files';
+  $('scanl').style.opacity = seg(t, 16.1, 16.2);
+  ROWS.forEach((_, i) => {
+    const r = $('r' + i), s = spr(t, 17.0 + i * .5, 1.05), fx = t >= 24.0 + i * .5, fs = spr(t, 24.0 + i * .5, 1.2);
+    vis(r, clamp(s * 1.6)); r.style.transform = `translateX(${(1 - clamp(s)) * -70}px)`;
+    r.style.background = (t > 17 + i * .5 && t < 17.35 + i * .5) ? 'rgba(229,52,42,.10)' : fx && fs < 1.02 && t < 24.4 + i * .5 ? 'rgba(47,191,113,.10)' : 'transparent';
+    const st = $('st' + i);
+    if (fx) { st.className = 'st ok'; st.innerHTML = `<span class="ico">${ICON['check-circle']}</span><span>FIXED</span>`; st.style.transform = `scale(${lerp(.6, 1, fs)})`; }
+    else { st.className = 'st bad'; st.innerHTML = `<span class="ico">${ICON['x-circle']}</span><span>RED</span>`; st.style.transform = `scale(${lerp(.6, 1, clamp(s))})`; }
+    $('rt' + i).style.color = fx ? '#8f7f75' : '#fff';
+  });
+  const cta = $('cta'), cp = Math.sin(seg(t, 20.5, 20.75) * Math.PI); cta.style.transform = `scale(${1 - cp * .06})`; cta.style.background = cp > 0.01 ? 'rgba(138,180,255,.32)' : 'rgba(138,180,255,.14)';
+  const sm = $('sum');
+  if (t >= 26.0) { const s = spr(t, 26.0); sm.innerHTML = `<span style="color:#6ee09b">Nothing that gets you robbed.</span>`; sm.style.opacity = clamp(s * 1.5); sm.style.transform = `translateY(${(1 - clamp(s)) * 24}px)`; }
+  else if (t >= 19.1 && t < 23.3) { const s = spr(t, 19.1); sm.innerHTML = `<span style="color:#ff7b70">4 things could get you robbed.</span> <span class="dim" style="font:400 24px 'Fragment Mono'">Fix these before you launch.</span>`; sm.style.opacity = clamp(s * 1.5); sm.style.transform = `translateY(${(1 - clamp(s)) * 24}px)`; }
+  else sm.style.opacity = 0;
+  // chip flies from the CTA into the AI window
+  const cf = eio5(seg(t, 20.7, 21.25)); vis($('chip'), seg(t, 20.65, 20.7) * (1 - seg(t, 21.2, 21.3)));
+  $('chip').style.transform = `translate(${lerp(CX, AIX + 120, cf)}px,${lerp(CY, AIY + 20, cf) - Math.sin(cf * Math.PI) * 120}px) scale(${1 + Math.sin(cf * Math.PI) * .2})`;
+  const aw = spr(t, 20.6, .95), ao = eio(seg(t, 22.95, 23.3));
+  vis($('aiw'), clamp(aw * 1.6) * (1 - ao)); $('aiw').style.transform = `translate(${(1 - clamp(aw)) * 160 + ao * 120}px,${(1 - clamp(aw)) * 30}px) scale(${lerp(.92, 1, clamp(aw))})`;
+  $('mme').style.opacity = seg(t, 21.2, 21.4);
+  const REPLY = 'Done. The key now lives on the server, RLS is on, .env is out of git and Firebase needs a login.';
+  const rn = Math.floor(seg(t, 21.6, 22.8) * REPLY.length); $('mai').textContent = REPLY.slice(0, rn) || ' '; $('mai').style.opacity = t > 21.55 ? 1 : 0;
+
+  // E lockup
+  const sh = spr(t, 27.55, .9);
+  $('mark').style.transform = `scale(${clamp(sh, 0, 1.2)}) rotate(${(1 - clamp(sh)) * -20}deg)`; $('mark').style.opacity = clamp(sh * 2);
+  const tk = $('tick'), TL = tk.getTotalLength(); tk.style.strokeDasharray = TL; tk.style.strokeDashoffset = TL * (1 - eo(seg(t, 27.85, 28.25)));
+  const rg = eo(seg(t, 27.9, 28.9)); Object.assign($('ring').style, { width: `${200 + rg * 1400}px`, height: `${200 + rg * 1400}px`, left: `${-36 - (100 + rg * 700)}px`, top: `${-120 - (100 + rg * 700)}px`, opacity: t > 27.9 ? (1 - rg) * .5 : 0 });
+  const wm = eo5(seg(t, 28.05, 28.8));
+  $('wm').style.clipPath = `inset(0 ${(1 - wm) * 100}% 0 0)`; $('wm').style.transform = `translateX(${(1 - wm) * -60}px)`;
+  const lockShift = (1 - wm) * 360; $('lock').style.transform = `translate(calc(-50% + ${lockShift}px),-50%)`;
+  [['ecmd', 28.6], ['em1', 29.05], ['em2', 29.35]].forEach(([id, a]) => { const s = spr(t, a, 1); const el = $(id); vis(el, clamp(s * 1.6)); el.style.transform = `translateX(-50%) translateY(${(1 - clamp(s)) * 40}px)`; el.style.filter = s < .6 ? `blur(${(1 - s / .6) * 8}px)` : 'none'; });
+  $('bg').style.opacity = 1 - .6 * seg(t, 27.6, 28.6);
+};
+// time warp: the scenes were timed in "old" seconds; these anchors (new, old) lock them to the music.
+// Music: The Weeknd, Blinding Lights, from 5.58 s; its silence (18.12 s) is the cut to the terminal and its drum hit (34.00 s) lands the logo at 28.42.
+const WARP = [[0, 0], [3.15, 3.55], [3.85, 4.25], [8.75, 9.5], [9.45, 10.2], [12.55, 13.45], [13.15, 14.15], [14.0, 16.15], [14.70, 17.0], [16.81, 18.5], [17.5, 19.1], [23.12, 24.0], [25.23, 25.5], [25.94, 26.0], [27.6, 27.0], [28.42, 27.55], [33, 32.0]];
+const pw = (x, i, o) => { for (let k = 0; k < WARP.length - 1; k++) { const a = WARP[k], b = WARP[k + 1]; if (x <= b[i] || k === WARP.length - 2) return a[o] + (b[o] - a[o]) * clamp((x - a[i]) / (b[i] - a[i])); } };
+window.warp = t => pw(t, 0, 1);
+window.unwarp = t => pw(t, 1, 0);
+window.MUSIC = { file: 'bl.m4a', start: 5.58 };
+window.SFX = window.SFX.map(([t, n, g, d]) => [+unwarp(t).toFixed(3), n, g, d]);
+window.render = t => renderOld(warp(t));
+window.DURATION = 33;
 render(0);
 </script>

@@ -1,32 +1,23 @@
 <!doctype html><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700;800&family=DM+Mono:wght@400;500&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Instrument+Serif:ital@1&family=Fragment+Mono&display=block" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:1280px;height:640px;overflow:hidden;background:#fff;font-family:Saira;color:#2b1a10}
-#grid{position:absolute;inset:0;background-image:radial-gradient(#e9dfd8 1.6px,transparent 2px);background-size:32px 32px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 40%,transparent 75%)}
-.l{position:absolute;left:80px;top:0;bottom:0;width:600px;display:flex;flex-direction:column;justify-content:center;gap:26px}
-.lock{display:flex;align-items:center;gap:20px}.w{font-weight:800;font-size:84px;letter-spacing:-3px;line-height:1}
-.tag{font-weight:600;font-size:34px;line-height:1.2;letter-spacing:-.5px}.tag b{color:#d92d20}
-.cmd{align-self:flex-start;font:500 28px 'DM Mono';background:#1b1411;color:#fff;border-radius:14px;padding:12px 26px}.cmd span{color:#9fd8b5}
-.sub{font-weight:500;font-size:22px;color:#8a6a58}
-.t{position:absolute;left:720px;top:84px;width:500px;height:472px;border-radius:20px;background:#1b1411;box-shadow:0 30px 80px rgba(43,26,16,.25);overflow:hidden;color:#efe7e1;font:400 17px/1.5 'DM Mono'}
-.bar{height:40px;background:#261c17;display:flex;gap:9px;align-items:center;padding:0 18px}.bar i{width:11px;height:11px;border-radius:50%;background:#4a3a31}
-.b{padding:20px 26px}.p{color:#9fd8b5}.d{color:#8f7f75}
-.f{position:relative;padding:11px 0 11px 34px;border-bottom:1px solid #2e231d}.f .x{position:absolute;left:0;top:9px;color:#ff6b5e;font-weight:700;font-size:22px}
-.f .h{font:600 21px Saira;color:#fff;line-height:1.25}.f .wh{color:#a8968a;font-size:14px}
-.s{margin-top:16px;font:700 23px Saira;color:#ff6b5e}
-</style>
-<div id="grid"></div>
-<div class="l">
- <div class="lock"><svg width="70" height="80" viewBox="0 0 150 170"><path d="M75 6 L140 30 V80 C140 124 112 152 75 164 C38 152 10 124 10 80 V30 Z" fill="none" stroke="#2b1a10" stroke-width="13" stroke-linejoin="round"/><path d="M44 86 L66 108 L108 62" fill="none" stroke="#17804a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="w">launchsafe</div></div>
- <div class="tag">You built an app with AI.<br>Find out if a stranger can <b>rob you</b><br>before you put it online.</div>
- <div class="cmd"><span>$</span> npx launchsafe</div>
- <div class="sub">Free, open source, nothing leaves your computer.</div>
-</div>
-<div class="t"><div class="bar"><i></i><i></i><i></i></div><div class="b">
- <div><span class="p">~/my-ai-app $</span> npx launchsafe</div>
- <div class="d" style="margin:6px 0 4px">checked 41 files</div>
- <div class="f"><span class="x">✗</span><div class="h">OpenAI key sent to every browser</div><div class="wh">anyone can press F12 and spend your money</div></div>
- <div class="f"><span class="x">✗</span><div class="h">"profiles" table has no Row Level Security</div><div class="wh">anyone can read or wipe it</div></div>
- <div class="f"><span class="x">✗</span><div class="h">.env file is saved in git</div><div class="wh">every key inside is public on GitHub</div></div>
- <div class="s">3 things could get you robbed.</div>
-</div></div>
+*{box-sizing:border-box}html,body{margin:0;width:1280px;height:640px;overflow:hidden;background:#fff;font-family:'Instrument Sans';color:#2b1a10;-webkit-font-smoothing:antialiased}
+#g{position:absolute;inset:0;background-image:radial-gradient(#e8ded7 1.4px,transparent 1.9px);background-size:30px 30px;-webkit-mask-image:linear-gradient(90deg,#000,#000 45%,transparent 80%)}
+.l{position:absolute;left:78px;top:0;bottom:0;width:620px;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.lock{display:flex;align-items:center;gap:18px}.w{font-weight:700;font-size:92px;letter-spacing:-4px;line-height:1}.w i{font-family:'Instrument Serif';font-weight:400;font-size:100px;letter-spacing:-2px}
+.tag{font-weight:600;font-size:36px;line-height:1.15;letter-spacing:-1px}.tag b{color:#e5342a;font-weight:600}
+.cmd{align-self:flex-start;font:400 27px 'Fragment Mono';background:#17110e;color:#fff;border-radius:14px;padding:13px 24px}.cmd span{color:#8fd4a8;margin-right:12px}
+.sub{font-weight:500;font-size:21px;color:#8a6a58}
+.t{position:absolute;left:730px;top:128px;width:500px;height:384px;border-radius:22px;background:#17110e;box-shadow:0 40px 90px -20px rgba(23,17,14,.55);overflow:hidden;color:#efe7e1}
+.bar{height:40px;background:#211915;display:flex;gap:8px;align-items:center;padding:0 16px}.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i+i{background:#febc2e}.bar i+i+i{background:#28c840}
+.b{padding:20px 24px;font:400 16px/1.5 'Fragment Mono'}.p{color:#8fd4a8}.d{color:#8f7f75;font-size:14px;margin:8px 0 6px}
+.row{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid #2a201b}.ti{width:40px;height:40px;border-radius:11px;background:#2a201b;display:flex;align-items:center;justify-content:center;flex:none}.ti svg{width:22px;height:22px}
+.tx{flex:1;min-width:0}.h{font:600 18px 'Instrument Sans';color:#fff;white-space:nowrap}.wh{font-size:12px;color:#a8968a}
+.st{display:flex;align-items:center;gap:5px;font:600 12px 'Instrument Sans';color:#ff7b70;background:rgba(229,52,42,.16);border-radius:8px;padding:4px 8px}.st svg{width:14px;height:14px}
+.s{margin-top:16px;font:700 22px 'Instrument Sans';color:#ff7b70;letter-spacing:-.3px}
+</style><div id="g"></div>
+<div class="l"><div class="lock"><svg width="76" height="86" viewBox="0 0 150 170"><path d="M75 8 L138 31 V80 C138 122 111 150 75 162 C39 150 12 122 12 80 V31 Z" fill="#2b1a10" stroke="#2b1a10" stroke-width="10" stroke-linejoin="round"/><path d="M46 86 L67 107 L106 64" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="w">launch<i>safe</i></div></div>
+<div class="tag">You built an app with AI.<br>Find out if a stranger can <b>rob you</b><br>before you put it online.</div>
+<div class="cmd"><span>$</span>npx launchsafe</div><div class="sub">Free and open source. Nothing leaves your computer.</div></div>
+<div class="t"><div class="bar"><i></i><i></i><i></i></div><div class="b"><div><span class="p">~/chatbuddy $</span> npx launchsafe</div><div class="d">checked 41 files</div>
+<div class="row"><div class="ti" style="color:#10a37f"><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></div><div class="tx"><div class="h">OpenAI key ships to the browser</div><div class="wh">src/chat.js:3</div></div><div class="st"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm37.66,130.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>RED</div></div><div class="row"><div class="ti" style="color:#3ecf8e"><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg></div><div class="tx"><div class="h">"profiles" table has no RLS</div><div class="wh">supabase/migrations/001_init.sql</div></div><div class="st"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm37.66,130.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>RED</div></div><div class="row"><div class="ti" style="color:#b39a8b"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M120,176h-8v-4a28,28,0,0,0-56,0v4H48a8,8,0,0,0-8,8v40a8,8,0,0,0,8,8h72a8,8,0,0,0,8-8V184A8,8,0,0,0,120,176Zm-24,0H72v-4a12,12,0,0,1,24,0ZM213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40v88a8,8,0,0,0,16,0V40h88V88a8,8,0,0,0,8,8h48V216H160a8,8,0,0,0,0,16h40a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160Z"/></svg></div><div class="tx"><div class="h">.env file committed to git</div><div class="wh">.env</div></div><div class="st"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm37.66,130.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>RED</div></div><div class="s">3 things could get you robbed.</div></div></div>
